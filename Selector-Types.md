@@ -1,5 +1,3 @@
-# Selector Types
-
 The following types of selectors are largely based on [--csstyle](http://www.csstyle.io/).  The goal of this style guide is to:
 
 * ensure proper encapsulation of rules & mark up in order to reduce unintended cross-contamination of styles
