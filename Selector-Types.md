@@ -105,8 +105,6 @@ Tweaks are global utility classes that do not necessarily belong to a component.
 
 Tweaks are classes that are prefixed with `+`.
 
-_Need to ensure that starting classes with `+` works in IE8.  Fall back would be a class prefix of `u-`, example: `.u-blue`._
-
 #### Stylus
 ```stylus
 .\\+blue
