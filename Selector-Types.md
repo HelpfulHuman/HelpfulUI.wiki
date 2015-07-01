@@ -1,8 +1,3 @@
----
-title: Selector Types
-template: article.jade
----
-
 # Selector Types
 
 The following types of selectors are largely based on [--csstyle](http://www.csstyle.io/).  The goal of this style guide is to:
