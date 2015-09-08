@@ -1,222 +1,60 @@
-The following types of selectors are largely based on [--csstyle](http://www.csstyle.io/).  The goal of this style guide is to:
+## Selector Types
 
-* ensure proper encapsulation of rules & mark up in order to reduce unintended cross-contamination of styles
-* provide a self documenting code structure
+The following section helps explain the various rules for naming classes and how they are used to create more readable mark up.
 
-## Components
+### Components
 
-Components are the primary pieces of your UI.  Ideally, everything should be decoupled and broken into its own component.  Components can also consist of other components, or even sub-components, as it makes sense to do so.  Examples of components could be small like custom "checkbox" or "radio" styles to larger pieces like a "type-a-head" or even "side nav".
+Components are the building blocks of your user interface.  They should always be the top level class and act as a namespace for their dependent [parts](#parts), [modifiers](#modifiers) and [states](#states).
 
-Components are simply classes using the component name.  This class should also represent the top level element (and selector) for the entire component.
-
-#### Stylus
-```stylus
-.foo
-  display block
-  margin 1em auto
-```
-
-#### CSS Output
-```css
-.foo {
-  display: block;
-  margin: 1em auto;
-}
-```
-
-#### HTML
 ```html
-<div class="foo">
+<a href="#" class="button">
+  Example Button Component
+</a>
+```
+
+### Parts
+
+Parts are the pieces that make up components.  The part's class consists of its name prefixed by the component's name and 2 underscores: `.component__part`.  This helps namespace smaller pieces in a clear way to help reduce confusion and risk of accidental style inheritance.
+
+```html
+<div class="panel">
+  <header class="panel__header">Example</header>
+  <section class="panel__body">Lorem ipsum...</section>
 </div>
 ```
 
-## Parts
+### States
 
-Components will almost always consist of nested elements, which we will refer to as "parts".  Parts are distinct from nested, or sub-components, in that they specifically belong to the component they are nested in and will not operate outside of the component context.
+States are classes that change a component's behavior only while they're applied.  States are prefixed with `is-` and should always be used as compound selectors.  An example: `.component.is-state`
 
-Parts are classes that have the component name and the part name concatenated together using double underscore (`__`) like so `.component-name__part-name`.
-
-#### Stylus
-```stylus
-.foo
-  &__message
-    display block
-    padding 1em
-    background #eee
-    color #333
-```
-
-#### CSS Output
-```css
-.foo__message {
-  display: block;
-  padding: 1em;
-  background: #eee;
-  color: #333;
-}
-```
-
-#### HTML
 ```html
-<div class="foo">
-  <p class="foo__message">I am a message</p>
+<div class="tabs">
+  <div class="tabs__tab is-active">Tab 1</div>
+  <div class="tabs__tab">Tab 2</div>
+  <div class="tabs__tab">Tab 3</div>
 </div>
 ```
 
-## Options
+### Modifiers
 
-Often times a component may be needed in a variety of contexts with slight variations.  This is what "options" are for.  Options take a component and allows for the context's requirements to be applied as needed to the component and its parts.
+Modifiers are classes that extend the behavior of the component or part that they are applied to.  They are prefixed with `+` and can either be "global utilities", like `+clearfix`, or component specific "options", like `button +blue`.  Component specific options should _always_ be defined as compound classes.
 
-Type modifiers are "compound" classes prefixed with `-`.
-
-#### Stylus
-```stylus
-.foo
-  &.\\-compact
-    margin-top 0.25em
-    margin-bottom @margin-top
-
-  &.\\-compact &__message
-      padding 0.5em
-```
-
-#### CSS Output
-```css
-.foo.\-compact {
-  margin-top: 0.25em;
-  margin-bottom: 0.25em;
-}
-
-.foo.\-compact .foo__message {
-  padding: 0.5em;
-}
-```
-
-#### HTML
 ```html
-<div class="foo -compact">
-  <p class="foo__message"></p>
+<div class="thumbnails +dark +clearfix">
+  ...
 </div>
 ```
 
-## Tweaks
+###### Please Note
 
-Tweaks are global utility classes that do not necessarily belong to a component.  Components can certainly dictate custom styling behavior when a tweak is applied, but it is not required.  Clear fixes, color class, responsive utilities (hide on mobile, hide on tablet, etc) and size classes are good examples of "tweaks".
+In order to use the `+` character in a CSS class name, you will need to escape it using the `\` character.  If you are you using stylus, then you will need to escape the escape character as well. Examples: `.\+foo` in vanilla CSS and `.\\+foo` in Stylus.
 
-Tweaks are classes that are prefixed with `+`.
+### Contexts
 
-#### Stylus
-```stylus
-.\\+blue
-  color blue
+Contexts are top-level selectors that have a cascading effect on all of their child components.  It is highly recommended to use components and modifiers over contexts in most cases, however, sometimes small adjustments need to be made in order for a set of components to cooperate.  Context classes are denoted using the `as-` prefix.  You should never have more than one context applied to an element at any given time.
 
-.foo
-  &.\\+blue &__message
-    background blue
-    color #fff
-```
-
-#### CSS Output
-```css
-.\+blue {
-  color: blue;
-}
-
-.foo.\+blue .foo__message {
-  background: blue;
-  color: #fff;
-}
-```
-
-#### HTML
 ```html
-<div class="foo +blue">
-  I will be blue
-  <p class="foo__message">
-    I will have a blue background with white text
-  </p>
-</div>
-```
-
-## States
-
-State are special classes that have specific "state" effect on an element.  For example, if you had an element that needed an visual on/off state controlled with Javascript, you would use a state modifier.
-
-The "off" state should always be the default styling for an element with the "on" state being the result of a "compound selector".
-
-#### Stylus
-```stylus
-/* off state */
-.foo
-  color red
-
-  /* on state */
-  &.is-active
-    color blue
-```
-
-#### CSS Output
-```css
-/* off state */
-.foo {
-  color: red;
-}
-
-/* on state */
-.foo.is-active {
-  color: blue;
-}
-```
-
-#### HTML
-```html
-<div class="foo">
-  I am disabled and red
-</div>
-
-<div class="foo is-active">
-  I am enabled and blue
-</div>
-```
-
-## Locations
-
-Locations are used to a denote a context for many components.  These will be most useful as a "page class" for when you need fine control over all component styles based on what page the user is currently on.
-
-Locations are classes prefixed with `at-`.
-
-#### Stylus
-```stylus
-.foo
-  color red
-
-.at-home
-  .foo
-    color blue
-```
-
-#### CSS Output
-```css
-.foo {
-  color: red;
-}
-
-.at-home .foo {
-  color: blue;
-}
-```
-
-#### HTML
-```html
-<body>
-  <div class="foo">
-    I am red
-  </div>
-</body>
-
-<body class="at-home">
-  <div class="foo">
-    I am blue
-  </div>
+<body class="as-about-page">
+  ...
 </body>
 ```
