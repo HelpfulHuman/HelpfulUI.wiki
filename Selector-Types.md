@@ -1,5 +1,3 @@
-## Selector Types
-
 The following section helps explain the various rules for naming classes and how they are used to create more readable mark up.
 
 ### Components
