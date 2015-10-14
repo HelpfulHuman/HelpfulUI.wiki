@@ -8,7 +8,7 @@ $hui = {
 
 ## base : hash
 
-The base options is a hash that contains variables used to customize the Zero normalization sheet to meet your needs.  This hash also contains the root font size for your project that will be utilized by various functions like the `em()` and `rem()` helpers.
+The base option is a hash that contains variables used to customize the Zero normalization sheet to meet your needs.  This hash also contains the root font size for your project that will be utilized by various functions like the `em()` and `rem()` helpers.
 
 option | default | description
 ----- | ----- | -----
