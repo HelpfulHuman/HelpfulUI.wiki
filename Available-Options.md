@@ -13,9 +13,9 @@ The base option is a hash that contains variables used to customize the Zero nor
 option | default | description
 ----- | ----- | -----
 font-size | 16px | The root font size of your project
-line-height | 1.45 | The base line-height used on <body>
-font-weight | normal | The base font-weight used on <body>
-font-style | normal | The base font-style used on <body>
+line-height | 1.45 | The base line-height used on the `<body>` tag
+font-weight | normal | The base font-weight used on the `<body>` tag
+font-style | normal | The base font-style used on the `<body>` tag
 content-margin | 1.5em | The default margin space used between content blocks like lists and paragraphs
 
 
@@ -25,8 +25,8 @@ The colors option is a hash that contains several key/value pairs that contain t
 
 option | default | description
 -----|-----|-----
-body-text | #454545 | Default text color for the body tag
-body-bg | #fff | Background color for the body tag
+body-text | #454545 | Default text color for the `<body>` tag
+body-bg | #fff | Background color for the `<body>` tag
 headings | #333 | Shared color for all headings 
 links | #3498DB | Default color for hyperlinks
 
