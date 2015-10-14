@@ -6,9 +6,18 @@ $hui = {
 }
 ```
 
-## font-size : unit
+## base : hash
 
-This is the base font size used in the `<body>` tag and is the fallback for functions like `em()` and `rem()`. 
+The base options is a hash that contains variables used to customize the Zero normalization sheet to meet your needs.  This hash also contains the root font size for your project that will be utilized by various functions like the `em()` and `rem()` helpers.
+
+option | default | description
+----- | ----- | -----
+font-size | 16px | The root font size of your project
+line-height | 1.45 | The base line-height used on <body>
+font-weight | normal | The base font-weight used on <body>
+font-style | normal | The base font-style used on <body>
+content-margin | 1.5em | The default margin space used between content blocks like lists and paragraphs
+
 
 ## colors : hash
 
@@ -31,6 +40,14 @@ To make it easier for everyone, Zero (and future plugins) reference these settin
 
 option | default | description
 ----- | ----- | -----
-height | 3em | The height of the form controls
-padding | 1em | The padding used for form control inputs
-border-radius | 0 | The border-radius applied to form control inputs
+padding | 0.75em 1em | The padding used for form inputs and buttons
+font-family | inherit | The fonts that will be used for form inputs and buttons
+font-size | inherit | The font size that will be used form inputs and buttons
+height | The height of non-textarea inputs and buttons
+line-height | inherit | The line height used for textareas
+color | inherit | The text color of form inputs and buttons by default
+border-color | #ccc | The border color for form inputs
+border-width | 1px | The border width for form inputs (buttons default to 1px)
+border-radius | 3px | The border rounding for form inputs and buttons
+hide-overflow | true | Hides overflow on buttons when set to `true` and replaces overflow with ellpsis
+
