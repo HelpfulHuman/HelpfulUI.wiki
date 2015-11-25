@@ -16,18 +16,18 @@ A simple responsive grid using the `clearfix` and `columns` functions.
   padding-left: 15px // gutter is 30px
   padding-right: @padding-left
 ​
-  {modifier(xs)}
+  {modifier('xs')}
     columns: 12
 ​
   @media (min-width: 30em)
-    {modifier(sm)}
+    {modifier('sm')}
       columns: 12
 ​
   @media (min-width: 48em)
-    {modifier(md)}
+    {modifier('md')}
       columns: 12
 ​
   @media (min-width: 64em)
-    {modifier(lg)}
+    {modifier('lg')}
       columns: 12
 ```
